@@ -1883,6 +1883,62 @@ Revenue Rank = RANKX(VALUES(DimProduct[ProductName]), [Total Revenue], , DESC)
 
 **Tạo bằng**: Tabular Editor (External Tool) — không có UI trong Power BI Desktop.
 
+## 🔵 Bổ sung DAX Patterns Thường Gặp Trong Thi
+
+### SWITCH(TRUE(), ...) — Thay thế IF lồng nhau
+
+```dax
+// Thay vì IF lồng nhiều tầng:
+Sales Tier = IF([Revenue] > 100000, "Platinum",
+    IF([Revenue] > 50000, "Gold",
+        IF([Revenue] > 10000, "Silver", "Bronze")))
+
+// Dùng SWITCH(TRUE(), ...) — dễ đọc hơn:
+Sales Tier =
+SWITCH(
+    TRUE(),
+    [Revenue] > 100000, "Platinum",
+    [Revenue] > 50000, "Gold",
+    [Revenue] > 10000, "Silver",
+    "Bronze"
+)
+```
+
+### SELECTEDVALUE() và HASONEVALUE() — Dynamic Titles & Conditional Logic
+
+```dax
+// Dynamic report title dựa trên slicer selection
+Report Title =
+"Revenue Report for " &
+SELECTEDVALUE(DimRegion[Region], "All Regions")
+
+// Conditional formatting dựa trên single selection
+Metric Value =
+IF(
+    HASONEVALUE(DimMetric[MetricName]),
+    SWITCH(
+        SELECTEDVALUE(DimMetric[MetricName]),
+        "Revenue", [Total Revenue],
+        "Cost", [Total Cost],
+        "Profit", [Total Profit]
+    ),
+    BLANK()
+)
+```
+
+| Hàm | Trả về | Dùng khi |
+|-----|--------|---------|
+| `SELECTEDVALUE(col, alt)` | Giá trị nếu chỉ có 1 giá trị trong filter, hoặc `alt` | Dynamic titles, conditional measures |
+| `HASONEVALUE(col)` | TRUE nếu filter context chỉ có 1 giá trị | Kiểm tra trước khi dùng SELECTEDVALUE |
+| `VALUES(col)` | Bảng tất cả giá trị trong filter context | Iteration, table function |
+
+### RELATED vs RELATEDTABLE — Quick Reference
+
+| Hàm | Dùng ở phía | Chiều quan hệ | Trả về | Ví dụ |
+|-----|------------|-------------|--------|-------|
+| `RELATED(col)` | Many (Fact) | → One (Dim) | Scalar value | `RELATED(DimProduct[Category])` |
+| `RELATEDTABLE(table)` | One (Dim) | → Many (Fact) | Table | `COUNTROWS(RELATEDTABLE(FactSales))` |
+
 ---
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  

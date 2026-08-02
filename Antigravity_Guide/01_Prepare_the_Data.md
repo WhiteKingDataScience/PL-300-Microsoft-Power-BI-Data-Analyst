@@ -1321,6 +1321,28 @@ What is the EASIEST way to do this in Power Query without writing M code?
 | Organizational | Trong tổ chức | Dữ liệu nội bộ |
 | Private | Không ai | Dữ liệu tối mật |
 
+## 🔵 Dataflows — ETL trên Cloud
+
+| Khái niệm | Mô tả |
+|---------|-------|
+| **Dataflow là gì** | Power Query chạy trên cloud (Power BI Service), lưu kết quả vào Azure Data Lake |
+| **Dùng khi nào** | Chia sẻ logic ETL giữa nhiều datasets, self-service data prep |
+| **Tạo ở đâu** | Power BI Service → Workspace → + New → Dataflow |
+| **Kết nối từ Desktop** | Get Data → Power Platform → Dataflows |
+| **So với Power Query** | Giống M code nhưng chạy trên cloud, kết quả dùng chung |
+
+## 🔵 View Native Query — Kiểm tra Query Folding
+
+| Cách kiểm tra | Thao tác |
+|-------------|---------|
+| **Xem Native Query** | Power Query → Right-click step → **View Native Query** |
+| **Nếu có kết quả** | Step đã fold thành SQL → ✅ Tốt |
+| **Nếu greyed out** | Step KHÔNG fold được → ❌ Cần xem xét |
+| **Steps thường fold được** | Filter rows, Remove columns, Rename, Change Type, Group By |
+| **Steps thường KHÔNG fold** | Add Custom Column (M function), Merge với file local, Pivot/Unpivot phức tạp |
+
+> ⚠️ **Best Practice**: Đặt các steps foldable **TRƯỚC**, non-foldable steps **SAU** trong query.
+
 ---
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  
