@@ -1,0 +1,93 @@
+# Examples
+
+Input:
+### Added files:
+['Antigravity_Guide/05_PL-300_Exam_Mastery_Supplement.md']
+
+### Deleted files:
+[]
+
+### Modified files:
+[]
+
+###current .gitignore Content
+
+Your output: Only the optimized .gitignore content (or empty if no ignores needed).
+
+# Compiled and build artifacts
+*.pyc
+*.class
+*.o
+*.exe
+*.dll
+*.so
+*.a
+*.obj
+*.out
+__pycache__/
+*.pyo
+*.pyd
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+.env
+.env.local
+.env.*
+
+# Build directories
+dist/
+build/
+target/
+*.egg-info/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Compression
+*.zip
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.zst
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.rpm
+*.deb
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+
+# IDE specific
+.vscode/
+.idea/
+.mypy_cache/
+.pytest_cache/
+.gradle/
+.julia/
+zig-out/
+zig-cache/
