@@ -1,8 +1,13 @@
 # 🎯 PL-300 EXAM READINESS — Đánh Giá & Lộ Trình Học Tập
 
-> **Đánh giá bởi**: Antigravity AI — Expert BI Consultant Perspective  
-> **Ngày đánh giá**: 31/07/2026  
-> **Tài liệu được review**: 4 files trong `D:\Power BI\PL-300\Antigravity_Guide\`
+> **Bản hiệu chỉnh:** 03/08/2026  
+> **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
+> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
+
+> **Đánh giá ban đầu**: Antigravity AI — Expert BI Consultant Perspective  
+> **Ngày đánh giá ban đầu**: 31/07/2026  
+> **Ngày hiệu chỉnh**: 03/08/2026  
+> **Tài liệu được review**: 4 study guides PL-300 đi kèm trong bộ tài liệu này
 
 ---
 
@@ -20,10 +25,10 @@
 ### Kết luận chung
 
 > [!IMPORTANT]
-> **BỘ TÀI LIỆU NÀY ĐỦ ĐỂ VƯỢT QUA KỲ THI PL-300** nếu bạn nắm vững tất cả nội dung và làm hết 80 câu hỏi mô phỏng.
+> **Bộ tài liệu này đủ mạnh để làm giáo trình chính**, nhưng không nên xem là nguồn duy nhất hoặc là cam kết chắc chắn đậu. Sau khi áp dụng các hiệu chỉnh 2026 trong bốn file, hoàn thành bài lab thực hành và đạt kết quả ổn định trên Microsoft Practice Assessment, mức độ sẵn sàng sẽ cao.
 
 **Điểm mạnh nổi bật:**
-- ✅ **Bao phủ 100% các objective** trong syllabus chính thức của Microsoft
+- ✅ **Cấu trúc bám sát toàn bộ nhóm objective** trong PL-300 skills measured có hiệu lực từ 20/04/2026
 - ✅ **80 câu hỏi mô phỏng** (tiếng Anh) sát format thi thật, có giải thích chi tiết tiếng Việt
 - ✅ **Cheat sheets** tổng hợp cuối mỗi phần — rất hữu ích để ôn nhanh trước thi
 - ✅ **Ví dụ DAX code thực tế** — không chỉ lý thuyết mà có code hoàn chỉnh
@@ -44,9 +49,11 @@
 - ✅ Composite Key handling — chi tiết ít tài liệu đề cập
 - ✅ Query Folding concept — đặc biệt ảnh hưởng đến DirectQuery
 
-### Khuyến nghị bổ sung nhỏ:
-- Thêm ví dụ về **Dataflows** — Power BI Dataflows đôi khi xuất hiện trong thi
-- Thêm một vài ví dụ **Native Query** (cách kiểm tra query folding bằng "View Native Query")
+### Nội dung đã được hiệu chỉnh/bổ sung trong bản 2026:
+- Làm rõ **Dataflows** là Power Query chạy trên cloud; đích lưu trữ phụ thuộc generation và cấu hình
+- Bổ sung cách kiểm tra **View Native Query** và lưu ý nút bị vô hiệu hóa không phải lúc nào cũng chứng minh toàn bộ query chưa từng fold
+- Sửa giới hạn Import từ “1 GB mỗi table” thành giới hạn semantic model theo capacity
+- Sửa quy tắc data type cho ID: chọn theo bản chất khóa, không mặc định mọi ID là Text
 
 ---
 
@@ -62,9 +69,10 @@
 - ✅ Performance Analyzer metrics giải thích rõ ràng
 - ✅ Calculation Groups + SELECTEDMEASURE() — advanced topic nhưng có trong thi
 
-### Khuyến nghị bổ sung nhỏ:
-- Thêm `SWITCH(TRUE(), ...)` pattern — thay thế IF lồng nhau
-- Thêm `HASONEVALUE()` / `SELECTEDVALUE()` — hay dùng khi cần conditional formatting hoặc dynamic titles
+### Nội dung đã được hiệu chỉnh/bổ sung trong bản 2026:
+- `SWITCH(TRUE(), ...)`, `HASONEVALUE()` và `SELECTEDVALUE()` đã có trong file
+- Bổ sung rõ **row context, filter context và context transition**
+- Cập nhật cách tạo **Calculation Group trực tiếp trong Model view**; Tabular Editor không còn là cách duy nhất
 
 ---
 
@@ -81,9 +89,11 @@
 - ✅ AI visuals (Key Influencers, Decomposition Tree, Q&A, Smart Narrative)
 - ✅ Anomaly Detection + Forecasting — Analytics pane
 
-### Khuyến nghị bổ sung nhỏ:
-- Thêm chi tiết về **Drill Down / Drill Up** (hierarchy drilling trong visual) — cần phân biệt rõ hơn với Drillthrough
-- Thêm **Line and Stacked Column Chart** — combo chart rất hay xuất hiện trong thi
+### Nội dung đã được hiệu chỉnh/bổ sung trong bản 2026:
+- Drill Down/Drill Up được phân biệt rõ với Drillthrough
+- Bổ sung lưu ý về combo chart và Azure Maps
+- Cập nhật yêu cầu Copilot: cần paid Fabric capacity F2+ hoặc Power BI Premium P1+; Pro/PPU đơn lẻ không đủ
+- Cập nhật Visual Calculations và thông báo Q&A sẽ ngừng vào tháng 12/2026
 
 ---
 
@@ -99,9 +109,11 @@
 - ✅ Sensitivity Labels inheritance — chi tiết
 - ✅ Dashboard vs Report comparison
 
-### Khuyến nghị bổ sung nhỏ:
-- Thêm **Lineage view** trong Power BI Service — đôi khi xuất hiện trong thi
-- Thêm chi tiết về **Power BI Embedded** licensing — đôi khi hỏi embed scenarios
+### Nội dung đã được hiệu chỉnh/bổ sung trong bản 2026:
+- Bổ sung **Lineage view** để đọc dependency upstream/downstream
+- Bổ sung phân biệt **Embed for your organization** và **Embed for your customers**
+- Sửa các quy tắc My Workspace, Incremental Refresh, Data Alerts và RLS group membership
+- Hiệu chỉnh hai câu hỏi RLS có giải thích sai
 
 ---
 
@@ -113,43 +125,43 @@
 
 ### 1. Import vs DirectQuery vs DirectLake
 **Bẫy**: DirectLake chỉ dành cho **Microsoft Fabric** + OneLake. Nếu câu hỏi nói "SQL Server on-premises" → không thể dùng DirectLake.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 1.3](file:///D:/Power%20BI/PL-300/Antigravity_Guide/01_Prepare_the_Data.md)
+> 📍 Xem: [01_Prepare_the_Data.md — Section 1.3](01_Prepare_the_Data.md)
 
 ### 2. Column Profiling "based on entire dataset"
 **Bẫy**: Mặc định Power Query chỉ profile 1,000 dòng đầu tiên. Nếu câu hỏi nói "2 million rows" → phải đổi sang "entire dataset" trước khi tin kết quả profiling.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 2.1](file:///D:/Power%20BI/PL-300/Antigravity_Guide/01_Prepare_the_Data.md)
+> 📍 Xem: [01_Prepare_the_Data.md — Section 2.1](01_Prepare_the_Data.md)
 
 ### 3. Reference vs Duplicate
 **Bẫy**: Reference **phụ thuộc** query gốc (thay đổi gốc → ảnh hưởng). Duplicate thì **độc lập**. Nhưng Reference **hiệu quả hơn** vì không chạy lại từ đầu.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 3.7](file:///D:/Power%20BI/PL-300/Antigravity_Guide/01_Prepare_the_Data.md)
+> 📍 Xem: [01_Prepare_the_Data.md — Section 3.7](01_Prepare_the_Data.md)
 
 ### 4. Hide ≠ Remove
 **Bẫy**: Hide cột chỉ ẩn khỏi user nhưng **vẫn tốn RAM**. Chỉ Remove trong Power Query mới tiết kiệm bộ nhớ thật. Nhưng không được Remove FK columns (cần cho relationships).
-> 📍 Xem: [02_Model_the_Data.md — Section 3.1](file:///D:/Power%20BI/PL-300/Antigravity_Guide/02_Model_the_Data.md)
+> 📍 Xem: [02_Model_the_Data.md — Section 3.1](02_Model_the_Data.md)
 
 ### 5. SAMEPERIODLASTYEAR vs PREVIOUSYEAR
 **Bẫy**: `SAMEPERIODLASTYEAR` trả về **cùng kỳ** (Jan-Jun 2024 → Jan-Jun 2023). `PREVIOUSYEAR` trả về **toàn bộ năm trước** (→ tất cả 2023). Dùng sai sẽ cho kết quả sai.
-> 📍 Xem: [02_Model_the_Data.md — Section 2.3](file:///D:/Power%20BI/PL-300/Antigravity_Guide/02_Model_the_Data.md)
+> 📍 Xem: [02_Model_the_Data.md — Section 2.3](02_Model_the_Data.md)
 
 ### 6. FILTER() vs Direct Predicate trong CALCULATE
 **Bẫy**: `CALCULATE([M], FILTER(BigTable, ...))` là **table iteration** — rất chậm. Thay bằng `CALCULATE([M], BigTable[Col] > X)` nhanh hơn nhiều vì VertiPaq optimize được.
-> 📍 Xem: [02_Model_the_Data.md — Question 14](file:///D:/Power%20BI/PL-300/Antigravity_Guide/02_Model_the_Data.md)
+> 📍 Xem: [02_Model_the_Data.md — Question 14](02_Model_the_Data.md)
 
 ### 7. Workspace Admins/Members/Contributors BYPASS RLS
 **Bẫy**: Rất nhiều thí sinh nghĩ RLS áp dụng cho tất cả. Thực tế chỉ **Viewers** mới bị RLS giới hạn. Admin/Member/Contributor thấy tất cả data.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 2.5](file:///D:/Power%20BI/PL-300/Antigravity_Guide/04_Manage_and_Secure.md)
+> 📍 Xem: [04_Manage_and_Secure.md — Section 2.5](04_Manage_and_Secure.md)
 
 ### 8. App không tự cập nhật khi workspace thay đổi
 **Bẫy**: Update reports trong workspace → App users **vẫn thấy version cũ** cho đến khi bạn chủ động **"Update app"**.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 1.2](file:///D:/Power%20BI/PL-300/Antigravity_Guide/04_Manage_and_Secure.md)
+> 📍 Xem: [04_Manage_and_Secure.md — Section 1.2](04_Manage_and_Secure.md)
 
-### 9. Data Alerts chỉ hoạt động trên Dashboard Card tiles (Import mode)
-**Bẫy**: Data Alerts **không** hoạt động trên Reports, và **không** hoạt động với DirectQuery datasets.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 1.6](file:///D:/Power%20BI/PL-300/Antigravity_Guide/04_Manage_and_Secure.md)
+### 9. Data Alerts đặt trên dashboard tiles, không đặt trực tiếp trên report
+**Bẫy**: Data Alerts chỉ cấu hình trên **gauge, KPI hoặc card tiles** được pin lên dashboard và chỉ được đánh giá khi dữ liệu của tile được cập nhật. Không nên học thuộc quy tắc “Import only”; visual từ streaming semantic model được pin từ report cũng có thể hỗ trợ alert.
+> 📍 Xem: [04_Manage_and_Secure.md — Section 1.6](04_Manage_and_Secure_Updated_2026.md)
 
-### 10. Automatic Page Refresh chỉ với DirectQuery/DirectLake
-**Bẫy**: Import mode **không hỗ trợ** Automatic Page Refresh. Đây là tính năng dành riêng cho DirectQuery và DirectLake.
-> 📍 Xem: [03_Visualize_and_Analyze.md — Section 2.13](file:///D:/Power%20BI/PL-300/Antigravity_Guide/03_Visualize_and_Analyze.md)
+### 10. Automatic Page Refresh không hỗ trợ Import
+**Bẫy**: APR hỗ trợ DirectQuery, Direct Lake và một số live/composite scenarios. Shared capacity chỉ hỗ trợ fixed interval với minimum 30 phút; change detection cần dedicated capacity/PPU và còn phụ thuộc capacity settings.
+> 📍 Xem: [03_Visualize_and_Analyze.md — Section 2.13](03_Visualize_and_Analyze_Updated_2026.md)
 
 ---
 
@@ -415,10 +427,12 @@ Bổ sung Mock Exam:
 |---------|---------|
 | **Số câu hỏi** | 40-60 câu |
 | **Thời gian** | ~100 phút (có thể thay đổi) |
-| **Điểm đậu** | 700/1000 (≈ 70%) |
+| **Điểm đậu** | 700/1000 — đây là **scaled score**, không đồng nghĩa đúng 70% câu |
 | **Loại câu hỏi** | Multiple choice, Multi-select, Drag-and-drop, Case study |
 | **Ngôn ngữ** | Tiếng Anh (hoặc nhiều ngôn ngữ khác) |
 | **Thi ở đâu** | Testing center hoặc Online proctored |
+
+> **Microsoft Learn trong phòng thi:** Associate role-based exams cho phép mở nội dung trong miền `learn.microsoft.com` (trừ Q&A, Practice Assessments và profile). Timer vẫn chạy và không được cộng thêm thời gian, vì vậy chỉ tra những câu thật sự cần xác minh.
 
 ## 🎯 Từ khóa quan trọng trong đề thi
 
@@ -477,7 +491,7 @@ Bổ sung Mock Exam:
 | **Power BI Desktop** | Thực hành (download miễn phí) |
 | **Power BI Service** | Cần Pro trial (60 ngày miễn phí) |
 | **DAX Studio** | Debug DAX measures, xem performance |
-| **Tabular Editor** | Tạo Calculation Groups, xem model metadata |
+| **Tabular Editor** | Quản trị model nâng cao; Calculation Groups cũng có thể tạo trực tiếp trong Model view |
 | **DAX.do** | Viết và test DAX online (miễn phí) |
 
 ---
@@ -492,7 +506,7 @@ Bổ sung Mock Exam:
 - [ ] Tôi biết phân biệt Pivot vs Unpivot vs Transpose
 - [ ] Tôi hiểu Column Quality vs Column Distribution vs Column Profile
 - [ ] Tôi hiểu Reference vs Duplicate query
-- [ ] Tôi biết tại sao đặt ID columns là Text thay vì Number
+- [ ] Tôi chọn data type của ID theo bản chất: Whole Number cho surrogate key số; Text cho mã có chữ/số 0 đầu
 - [ ] Tôi hiểu Query Folding và ảnh hưởng đến DirectQuery
 
 ### Model the Data
@@ -513,8 +527,9 @@ Bổ sung Mock Exam:
 - [ ] Tôi hiểu Edit Interactions (Filter/Highlight/None)
 - [ ] Tôi hiểu Sync Slicers (Sync ✅/❌, Visible ✅/❌)
 - [ ] Tôi phân biệt Drillthrough vs Drill Down
-- [ ] Tôi biết Automatic Page Refresh chỉ với DirectQuery
-- [ ] Tôi biết Key Influencers vs Decomposition Tree vs Q&A
+- [ ] Tôi biết Automatic Page Refresh không hỗ trợ Import và hiểu giới hạn shared/dedicated capacity
+- [ ] Tôi biết Key Influencers vs Decomposition Tree; Q&A sẽ ngừng vào tháng 12/2026
+- [ ] Tôi biết Copilot cần paid Fabric F2+ hoặc Premium P1+; Pro/PPU đơn lẻ không đủ
 
 ### Manage and Secure
 - [ ] Tôi thuộc bảng 4 Workspace Roles
@@ -529,10 +544,10 @@ Bổ sung Mock Exam:
 ---
 
 > [!TIP]
-> **Lời khuyên cuối cùng**: Kỳ thi PL-300 không quá khó nếu bạn hiểu **concepts** thay vì chỉ nhớ thuộc lòng. Bộ tài liệu này đã cung cấp đủ kiến thức — điều quan trọng nhất là **thực hành trên Power BI Desktop** ít nhất 10-15 giờ và **làm hết 80 câu hỏi mô phỏng** trước khi thi. Chúc bạn thi tốt! 🎉
+> **Lời khuyên cuối cùng**: Hãy dùng bốn study guide làm giáo trình chính, nhưng chỉ đăng ký thi khi bạn đã thực hành trên Desktop và Service, làm Microsoft Practice Assessment đạt từ 80% ít nhất hai lần, không domain nào dưới 75%, và giải thích được vì sao các lựa chọn sai. 80 câu hỏi trong bộ tài liệu là công cụ luyện tập, không phải bảo đảm đậu.
 
 ---
 
 *📌 Tài liệu đánh giá và lộ trình học tập cho kỳ thi PL-300*  
 *📌 Tạo bởi Antigravity AI Study Guide System*  
-*📌 Ngày tạo: 31/07/2026*
+*📌 Hiệu chỉnh theo Microsoft Learn: 03/08/2026*

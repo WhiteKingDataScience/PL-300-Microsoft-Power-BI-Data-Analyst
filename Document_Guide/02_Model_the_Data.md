@@ -1,5 +1,9 @@
 # 📊 PL-300 STUDY GUIDE — Phần 2: Model the Data (25–30%)
 
+> **Bản hiệu chỉnh:** 03/08/2026  
+> **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
+> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
+
 > **Mục tiêu**: Nắm chắc toàn bộ kiến thức về Data Modeling, DAX, và tối ưu hóa hiệu suất model trong kỳ thi PL-300.
 
 ---
@@ -518,6 +522,16 @@ Bike Sales (with context) = CALCULATE([Total Revenue],
     KEEPFILTERS(DimProduct[Category] = "Bikes"))
 ```
 
+### Row context, filter context và context transition
+
+| Khái niệm | Ý nghĩa | Ví dụ |
+|---|---|---|
+| **Row context** | Biểu thức được đánh giá theo từng row | Calculated column, `SUMX()` |
+| **Filter context** | Tập filter từ visual, slicer, relationship và `CALCULATE` | Measure thay đổi theo slicer |
+| **Context transition** | `CALCULATE` chuyển row context hiện tại thành filter context | Measure được gọi trong iterator/calculated column |
+
+> **Câu bẫy:** Calculated column được tính lúc refresh và không thay đổi theo slicer. Measure được đánh giá lúc query theo filter context hiện tại.
+
 ---
 
 ## 2.3 Time Intelligence Measures
@@ -887,12 +901,17 @@ Với Calculation Groups:
 - 1 Calculation Group "Time Intelligence" với 3 items: `YTD`, `LY`, `YoY %`
 → Tự động tạo ra 9 combinations
 
-### Cách tạo (chỉ qua Tabular Editor — không có UI trong Power BI Desktop):
+### Cách tạo trong Power BI Desktop (cập nhật 2026):
 
-Sử dụng **Tabular Editor** (external tool):
-1. Open Tabular Editor từ External Tools tab
-2. Right-click → Create Calculation Group
-3. Thêm Calculation Items
+1. Mở **Model view**
+2. Trên ribbon, chọn **Calculation group**
+3. Đặt tên calculation group và calculation items
+4. Viết DAX cho từng calculation item
+5. Cấu hình format string/precedence khi cần
+
+Nếu `Discourage implicit measures` đang tắt, Power BI có thể yêu cầu bật thuộc tính này trước khi tạo calculation group.
+
+**Tabular Editor** và **TMDL view** vẫn hữu ích cho quản trị nâng cao, automation và chỉnh metadata hàng loạt, nhưng không còn là cách duy nhất.
 
 ### Ví dụ DAX trong Calculation Items:
 
@@ -1138,7 +1157,9 @@ VertiPaq nén dữ liệu theo giá trị phân biệt:
 
 #### 5. Incremental Refresh:
 
-Thay vì refresh toàn bộ dataset lớn:
+Incremental Refresh được hỗ trợ cho Power BI Pro, PPU, Premium và Embedded. Tùy chọn thêm DirectQuery partition để lấy dữ liệu real-time có yêu cầu capacity cao hơn.
+
+Thay vì refresh toàn bộ semantic model lớn:
 ```
 Model view → Chọn Fact Table → Home → Incremental refresh
 → Định nghĩa RangeStart, RangeEnd parameters
@@ -1881,7 +1902,7 @@ Revenue Rank = RANKX(VALUES(DimProduct[ProductName]), [Total Revenue], , DESC)
 
 **Cấu trúc**: Calculation Group → Calculation Items → DAX dùng `SELECTEDMEASURE()`
 
-**Tạo bằng**: Tabular Editor (External Tool) — không có UI trong Power BI Desktop.
+**Tạo bằng**: Model view → **Calculation group**. Tabular Editor/TMDL là lựa chọn nâng cao, không bắt buộc.
 
 ## 🔵 Bổ sung DAX Patterns Thường Gặp Trong Thi
 
@@ -1943,5 +1964,5 @@ IF(
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  
 *📌 Phần 2: Model the Data (25–30%)*  
-*📌 Nội dung cập nhật theo Microsoft Learn 2024-2025*  
+*📌 Hiệu chỉnh theo PL-300 skills measured 20/04/2026 và Microsoft Learn đến 03/08/2026*  
 *📌 Tạo bởi Antigravity AI Study Guide System*

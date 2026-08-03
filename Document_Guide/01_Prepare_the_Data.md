@@ -1,5 +1,9 @@
 # 📊 PL-300 STUDY GUIDE — Phần 1: Prepare the Data (25–30%)
 
+> **Bản hiệu chỉnh:** 03/08/2026  
+> **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
+> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
+
 > **Mục tiêu**: Nắm chắc toàn bộ kiến thức, ví dụ thực tế, và câu hỏi thi mô phỏng cho phần **Prepare the Data** trong kỳ thi PL-300.
 
 ---
@@ -62,8 +66,8 @@ Power BI hỗ trợ hơn 150+ connectors để kết nối đến các nguồn d
 
 **Cách kết nối:**
 ```
-Home → Get Data → Power BI Datasets (hoặc Power BI Semantic Models)
-→ Chọn workspace → Chọn dataset → Connect
+Home → Get Data → Power BI semantic models
+→ Chọn workspace → Chọn semantic model → Connect
 ```
 
 > ⚠️ **Lưu ý quan trọng**: Khi kết nối đến Shared Semantic Model, bạn **không thể chỉnh sửa Power Query** của model gốc. Bạn chỉ có thể tạo thêm measures, visuals trong report của mình.
@@ -124,7 +128,7 @@ Database server của công ty migrate từ `SQL-OLD\PROD` sang `SQL-NEW\PROD`. 
 | **Dữ liệu lưu ở đâu** | Trong .pbix / Power BI Service (VertiPaq) | Nguồn gốc (DB, DW) | OneLake (Fabric) |
 | **Tốc độ query** | ⚡ Rất nhanh | 🐢 Phụ thuộc nguồn | ⚡ Rất nhanh |
 | **Tính real-time** | ❌ Theo lịch refresh | ✅ Luôn mới nhất | ✅ Gần real-time |
-| **Giới hạn dữ liệu** | 1GB compressed (per table) | Không giới hạn | Không giới hạn |
+| **Giới hạn dữ liệu** | Theo giới hạn **toàn semantic model/capacity**; mặc định 1 GB ở Pro/shared capacity | Không import toàn bộ data, nhưng có giới hạn query và phụ thuộc nguồn | Theo Fabric capacity và cấu hình model |
 | **Hỗ trợ DAX đầy đủ** | ✅ Có | ⚠️ Một số hạn chế | ✅ Có |
 | **Cần Gateway** | ✅ (on-prem) | ✅ (on-prem) | ❌ Không (cloud) |
 | **Môi trường** | Power BI Desktop & Service | Power BI Desktop & Service | Microsoft Fabric only |
@@ -136,7 +140,7 @@ Database server của công ty migrate từ `SQL-OLD\PROD` sang `SQL-NEW\PROD`. 
 ```
 📦 IMPORT — Dùng khi:
   • Dữ liệu không cần real-time (refresh hàng ngày là đủ)
-  • Dataset vừa phải (<1GB per table)
+  • Semantic model vừa với giới hạn capacity (Pro/shared mặc định 1 GB cho toàn model)
   • Cần tốc độ query nhanh nhất
   • DAX phức tạp
 
@@ -162,6 +166,8 @@ Power BI cho phép kết hợp Import + DirectQuery trong cùng một model (Com
 - **Import**: Báo cáo doanh thu tháng — data refresh mỗi đêm là đủ → Import
 - **DirectQuery**: Dashboard theo dõi đơn hàng real-time — cần dữ liệu mới nhất mỗi phút → DirectQuery kết nối SQL Server
 - **DirectLake**: Công ty dùng Fabric, dữ liệu trong OneLake, cần dashboard nhanh và luôn cập nhật → DirectLake
+
+> **Hiệu chỉnh 2026 về giới hạn:** Không có quy tắc “1 GB cho mỗi table”. Ở Pro/shared capacity, giới hạn mặc định là 1 GB cho **toàn bộ semantic model**. Fabric/Premium có thể dùng Large semantic model storage format và giới hạn phụ thuộc SKU/capacity administrator. DirectQuery cũng không phải “không giới hạn” tuyệt đối: truy vấn chịu giới hạn về row, timeout, concurrency và hiệu năng nguồn.
 
 ---
 
@@ -1244,7 +1250,7 @@ What is the EASIEST way to do this in Power Query without writing M code?
 | Tái sử dụng dataset của người khác | Shared Semantic Model |
 | Thay server/file path | Data Source Settings → Change Source |
 | Data real-time, dataset lớn | DirectQuery |
-| Data nhanh, < 1GB/table | Import |
+| Tốc độ tương tác cao, model vừa với capacity | Import |
 | Fabric + OneLake, nhanh + real-time | DirectLake |
 | Linh hoạt đổi môi trường | Parameters |
 | Kết hợp Import + DirectQuery | Composite Model |
@@ -1277,7 +1283,9 @@ What is the EASIEST way to do this in Power Query without writing M code?
 
 | Trường hợp | Data Type |
 |-----------|-----------|
-| ID columns (CustomerID, OrderID) | **Text** (không dùng Number!) |
+| Surrogate key chỉ gồm số nguyên | **Whole Number** |
+| Mã có chữ, ký tự hoặc cần giữ số 0 đầu | **Text** |
+| Số điện thoại, mã bưu chính | **Text** |
 | Ngày không có giờ | **Date** |
 | Ngày có giờ | **Date/Time** |
 | Tiền tệ | **Fixed Decimal Number** |
@@ -1325,11 +1333,11 @@ What is the EASIEST way to do this in Power Query without writing M code?
 
 | Khái niệm | Mô tả |
 |---------|-------|
-| **Dataflow là gì** | Power Query chạy trên cloud (Power BI Service), lưu kết quả vào Azure Data Lake |
-| **Dùng khi nào** | Chia sẻ logic ETL giữa nhiều datasets, self-service data prep |
-| **Tạo ở đâu** | Power BI Service → Workspace → + New → Dataflow |
-| **Kết nối từ Desktop** | Get Data → Power Platform → Dataflows |
-| **So với Power Query** | Giống M code nhưng chạy trên cloud, kết quả dùng chung |
+| **Dataflow là gì** | Power Query chạy trên cloud để chuẩn hóa và tái sử dụng logic ETL |
+| **Dùng khi nào** | Chia sẻ logic chuẩn bị dữ liệu giữa nhiều semantic models hoặc workload |
+| **Tạo ở đâu** | Power BI/Fabric workspace → New item → Dataflow; tên và UI phụ thuộc Gen1/Gen2 |
+| **Kết nối từ Desktop** | Get Data → Power Platform/Fabric → Dataflows |
+| **Lưu trữ** | Đích lưu trữ phụ thuộc generation và cấu hình; không mặc định mọi dataflow đều ghi vào cùng một Azure Data Lake của người dùng |
 
 ## 🔵 View Native Query — Kiểm tra Query Folding
 
@@ -1337,14 +1345,14 @@ What is the EASIEST way to do this in Power Query without writing M code?
 |-------------|---------|
 | **Xem Native Query** | Power Query → Right-click step → **View Native Query** |
 | **Nếu có kết quả** | Step đã fold thành SQL → ✅ Tốt |
-| **Nếu greyed out** | Step KHÔNG fold được → ❌ Cần xem xét |
+| **Nếu greyed out** | Không xem được native query tại step đó; có thể connector không hỗ trợ hoặc folding đã dừng — cần kiểm tra thêm |
 | **Steps thường fold được** | Filter rows, Remove columns, Rename, Change Type, Group By |
 | **Steps thường KHÔNG fold** | Add Custom Column (M function), Merge với file local, Pivot/Unpivot phức tạp |
 
-> ⚠️ **Best Practice**: Đặt các steps foldable **TRƯỚC**, non-foldable steps **SAU** trong query.
+> ⚠️ **Best Practice**: Lọc row và loại column sớm, duy trì folding càng lâu càng tốt, đặc biệt với DirectQuery và Incremental Refresh. `View Native Query` là một tín hiệu hữu ích nhưng không phải phép kiểm tra tuyệt đối cho mọi connector.
 
 ---
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  
-*📌 Nội dung cập nhật theo Microsoft Learn 2024-2025*  
+*📌 Hiệu chỉnh theo PL-300 skills measured 20/04/2026 và Microsoft Learn đến 03/08/2026*  
 *📌 Tạo bởi Antigravity AI Study Guide System*

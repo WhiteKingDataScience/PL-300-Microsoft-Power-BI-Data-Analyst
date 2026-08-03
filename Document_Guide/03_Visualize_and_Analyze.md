@@ -1,5 +1,9 @@
 # 📊 PL-300 STUDY GUIDE — Phần 3: Visualize and Analyze the Data (25–30%)
 
+> **Bản hiệu chỉnh:** 03/08/2026  
+> **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
+> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
+
 > **Mục tiêu**: Nắm chắc kiến thức về tạo report, chọn visual phù hợp, tăng cường storytelling, phân tích pattern & trend, và dùng Copilot trong Power BI.
 
 ---
@@ -63,10 +67,10 @@ Chọn sai visual có thể làm mất đi thông điệp của dữ liệu. Đ�
 | **Hiệu suất so với mục tiêu** | Gauge / KPI Visual | % hoàn thành target |
 | **Chi tiết dữ liệu dạng bảng** | Table / Matrix | Danh sách sản phẩm |
 | **Phân cấp, drill-down** | Matrix (with hierarchy) | Sales → Region → City |
-| **Dữ liệu địa lý** | Map / Filled Map / Shape Map | Doanh thu theo tỉnh |
+| **Dữ liệu địa lý** | **Azure Maps** (ưu tiên); Map/Filled Map cũ khi scenario yêu cầu | Doanh thu theo tỉnh |
 | **Đóng góp vào tổng** | Waterfall Chart | Phân tích lãi/lỗ |
 | **Phân cấp cây** | Decomposition Tree | Phân tích nguyên nhân |
-| **So sánh nhiều metrics** | Radar/Spider Chart | Đánh giá nhân viên |
+| **So sánh nhiều metrics** | Bar/column, small multiples; Radar/Spider thường là **custom visual** | Đánh giá nhân viên |
 | **Dữ liệu lớn, phân tầng** | Treemap | Doanh thu theo category/sub-category |
 | **Một số KPI nhanh** | Card / Multi-row Card | Tổng doanh thu, tổng đơn |
 | **Ribbon Chart** | Xếp hạng thay đổi theo thời gian | Top products mỗi tháng |
@@ -105,7 +109,7 @@ Chọn sai visual có thể làm mất đi thông điệp của dữ liệu. Đ�
 | "Compare performance across regions" | **Bar/Column Chart** |
 | "Show each category's share of total" | **Pie/Donut Chart** |
 | "Show KPI vs target" | **Gauge** hoặc **KPI Visual** |
-| "Analyze geographic data" | **Map** hoặc **Filled Map** |
+| "Analyze geographic data" | **Azure Maps**; Map/Filled Map cũ nếu đề nêu cụ thể |
 | "Show revenue breakdown by product, then sub-product" | **Matrix** (với hierarchy) |
 | "Identify what factors drive high sales" | **Key Influencers** |
 | "Show contribution of each factor to total change" | **Waterfall Chart** |
@@ -177,16 +181,19 @@ hoặc: Visualizations → Smart Narrative icon
 
 ### Copilot Narrative:
 
-Yêu cầu:
-- Power BI Premium hoặc Premium Per User (PPU)
-- Copilot được bật trong tenant settings
-- Workspace trong Premium capacity
+Yêu cầu chung (cập nhật 2026):
+- Tổ chức có **paid Fabric capacity F2+** hoặc **Power BI Premium capacity P1+**
+- Tenant setting cho Copilot/Azure OpenAI được bật
+- Workspace/capacity ở region được hỗ trợ
+- Người dùng có quyền phù hợp; **Pro hoặc PPU đơn lẻ không đủ** để cung cấp capacity
 
 **Cách dùng:**
 ```
-Home → Copilot (Preview) → 
+Home → Copilot →
 "Write a narrative about revenue trends"
 ```
+
+> Một số trải nghiệm Copilot đã GA, một số vẫn Preview. Đọc wording của câu hỏi thay vì mặc định toàn bộ Copilot là Preview.
 
 Copilot có thể:
 - Tóm tắt insights từ report page
@@ -356,7 +363,7 @@ Format → Filters →
 
 ### 🔑 Kiến thức cốt lõi
 
-**Copilot trong Power BI** (Preview) có thể:
+**Copilot trong Power BI** có thể:
 1. **Tạo toàn bộ report page** từ prompt
 2. **Suggest content** cho report page mới
 3. **Tóm tắt insights** từ report/data
@@ -364,10 +371,10 @@ Format → Filters →
 
 ### Yêu cầu để dùng Copilot:
 
-- ✅ Power BI Premium hoặc PPU
-- ✅ Workspace trong Premium/Fabric capacity
-- ✅ Copilot được bật bởi Power BI admin
-- ✅ Semantic model được publish lên Service
+- ✅ Paid Fabric capacity **F2+** hoặc Power BI Premium capacity **P1+**
+- ✅ Tenant setting cho Copilot được bật và capacity ở region được hỗ trợ
+- ✅ Quyền workspace phù hợp; Pro/PPU đơn lẻ không thay thế yêu cầu capacity
+- ✅ Semantic model được publish và được chuẩn bị tốt cho AI
 
 ### Tạo Report Page với Copilot:
 
@@ -491,22 +498,27 @@ View →
 
 ### 🔑 Kiến thức cốt lõi
 
-**Visual Calculations** (tính năng preview) cho phép viết DAX calculations trực tiếp trên visual, không cần tạo measure trong model.
+**Visual Calculations** cho phép viết DAX trực tiếp trên một visual thay vì thêm calculation vào semantic model.
 
 ### Đặc điểm:
 
-- Chỉ tồn tại trong visual (không ảnh hưởng model)
-- Có thể tham chiếu đến axes và values trong visual
-- Tính toán theo **visual matrix context**
-- Không cần viết ALL() hoặc ALLSELECTED()
+- Được lưu trên visual, không lưu trong semantic model
+- Chỉ tham chiếu được dữ liệu đã có trên visual
+- Tính trên **visual matrix** đã aggregate
+- Phù hợp với running sum, moving average, percent of total, rank và previous/next
+- Không dùng được các hàm phụ thuộc relationship như `USERELATIONSHIP`, `RELATED`, `RELATEDTABLE`
 
 ### Ví dụ Visual Calculations:
 
 ```dax
-// Tính % so với total trong visual (tự hiểu context)
-Revenue % = DIVIDE([Revenue], CALCULATE([Revenue], ALLSELECTED()))
+// % của grand total trên rows axis
+Revenue % =
+DIVIDE(
+    [Revenue],
+    COLLAPSEALL([Revenue], ROWS)
+)
 
-// Cumulative total theo axis của visual
+// Cumulative total theo axis
 Running Total = RUNNINGSUM([Revenue])
 
 // Rank trong visual
@@ -519,11 +531,11 @@ Previous Month Revenue = PREVIOUS([Revenue])
 ### Cách tạo:
 
 ```
-Chọn visual → Visual calculations (icon calculator) →
-New calculation → Viết DAX → Enter
+Chọn visual → Home → New visual calculation →
+Viết DAX → định dạng kết quả → Back to report
 ```
 
-> ⚠️ **Lưu ý**: Visual Calculations là tính năng **Preview** — có thể thay đổi hoặc chưa available tùy version.
+> **Chọn công cụ đúng:** Logic nghiệp vụ cần tái sử dụng nên là measure. Tính toán chỉ phục vụ một visual có thể dùng Visual Calculation. Visual Calculations không hỗ trợ mọi visual và không thể copy/reuse tự do giữa các visual.
 
 ---
 
@@ -1013,29 +1025,31 @@ Dấu "-" để loại object khỏi tab order (VD: decorative shapes)
 
 ### Yêu cầu:
 
-- Chỉ hoạt động với **DirectQuery** hoặc **DirectLake** (không phải Import)
-- Cần Power BI Premium cho **Change Detection** mode
+- **Import mode không hỗ trợ** Automatic Page Refresh
+- Hỗ trợ DirectQuery, Direct Lake và một số live/composite/proxy scenarios
+- **Change detection** không có trên shared capacity; cần dedicated capacity/PPU và capacity setting phù hợp
 
 ### Hai loại Automatic Refresh:
 
-| Loại | Mô tả | Yêu cầu |
-|------|-------|---------|
-| **Fixed interval** | Refresh sau mỗi X giây/phút | DirectQuery |
-| **Change detection** | Refresh khi data source thay đổi | DirectQuery + Premium |
+| Loại | Mô tả | Shared capacity | Dedicated capacity/PPU |
+|------|-------|-----------------|------------------------|
+| **Fixed interval** | Query lại visuals theo chu kỳ | Có, minimum 30 phút | Có; minimum phụ thuộc admin, có thể thấp đến 1 giây |
+| **Change detection** | Poll một measure và refresh khi giá trị đổi | Không | Có, nếu admin bật |
 
 ### Cấu hình:
 
 ```
-Format → Page → Page refresh →
-Auto page refresh = ON
-Refresh type: Fixed interval → Interval: 30 minutes
+Chọn report page → Format page → Page refresh →
+Auto page refresh = ON →
+Refresh type: Fixed interval hoặc Change detection
 ```
 
 ### Lưu ý quan trọng:
 
-- Admin có thể set **minimum refresh interval** để tránh overload
-- Thường dùng cho **real-time dashboards** (VD: operations monitoring)
-- Quá nhiều refresh = tốn quota DirectQuery connections
+- Admin có thể tăng **minimum refresh interval** để bảo vệ capacity/source
+- Query phải hoàn tất trước khi chu kỳ tiếp theo chạy
+- Dùng Performance Analyzer để ước lượng tải
+- APR không thay thế scheduled refresh của Import semantic model
 
 ---
 
@@ -1146,6 +1160,8 @@ Visualization: Q&A →
 ```
 
 Power BI dùng NLP để interpret câu hỏi và tạo visual phù hợp.
+
+> ⚠️ **Vòng đời sản phẩm:** Microsoft thông báo các trải nghiệm Power BI Q&A sẽ ngừng vào **tháng 12/2026** và khuyến nghị dùng Copilot. Vẫn cần nhận diện Q&A cho kỳ thi hiện hành, nhưng không nên đầu tư quá sâu vào tính năng đang sunset.
 
 **Quản lý Q&A Linguistic Schema**:
 ```
@@ -1975,9 +1991,9 @@ What is the MOST effective fix?
 
 ## 🔵 Copilot — Điều kiện cần
 
-- ✅ Power BI Premium hoặc Premium Per User (PPU)
-- ✅ Workspace trong Premium/Fabric capacity
-- ✅ Copilot được bật bởi admin trong tenant settings
+- ✅ Paid Fabric capacity **F2+** hoặc Power BI Premium **P1+**
+- ✅ Tenant setting được bật, capacity ở region hỗ trợ
+- ✅ Pro/PPU đơn lẻ không đủ nếu không có capacity hỗ trợ
 - ✅ Tên tables/columns/measures rõ ràng, có nghĩa
 
 ## 🔵 Accessibility Checklist
@@ -1995,9 +2011,9 @@ What is the MOST effective fix?
 
 | Loại | Yêu cầu | Mô tả |
 |------|---------|-------|
-| Fixed interval | DirectQuery | Refresh sau mỗi X giây/phút |
-| Change detection | DirectQuery + Premium | Refresh khi data thay đổi |
-| Scheduled refresh | Import mode | Refresh dataset (không phải page) |
+| Fixed interval | DirectQuery/Direct Lake và một số live/composite scenarios | Shared: minimum 30 phút; dedicated: theo admin |
+| Change detection | Dedicated capacity/PPU | Refresh khi measure phát hiện thay đổi |
+| Scheduled refresh | Import mode | Refresh semantic model, không phải active report page |
 
 ## 🔵 Sync Slicers Matrix
 
@@ -2011,5 +2027,5 @@ What is the MOST effective fix?
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  
 *📌 Phần 3: Visualize and Analyze the Data (25–30%)*  
-*📌 Nội dung cập nhật theo Microsoft Learn 2024-2025*  
+*📌 Hiệu chỉnh theo PL-300 skills measured 20/04/2026 và Microsoft Learn đến 03/08/2026*  
 *📌 Tạo bởi Antigravity AI Study Guide System*

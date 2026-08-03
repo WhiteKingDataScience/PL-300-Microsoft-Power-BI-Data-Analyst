@@ -1,5 +1,9 @@
 # 📊 PL-300 STUDY GUIDE — Phần 4: Manage and Secure Power BI (15–20%)
 
+> **Bản hiệu chỉnh:** 03/08/2026  
+> **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
+> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
+
 > **Mục tiêu**: Nắm chắc kiến thức về quản lý workspaces, phân phối nội dung, bảo mật dữ liệu (RLS), sensitivity labels, và governance trong Power BI.
 
 ---
@@ -15,6 +19,8 @@
    - 1.6 Subscriptions và Data Alerts
    - 1.7 Promote hoặc Certify Content
    - 1.8 Khi nào cần Gateway
+   - 1.8A Lineage View
+   - 1.8B Power BI Embedded — phân biệt hai scenario
    - 1.9 Scheduled Refresh
 2. [Secure and Govern Power BI Items](#2-secure-and-govern-power-bi-items)
    - 2.1 Workspace Roles
@@ -40,10 +46,10 @@
 
 | Loại | Mô tả |
 |------|-------|
-| **My Workspace** | Workspace cá nhân, chỉ mình dùng. Không chia sẻ được với team. |
+| **My Workspace** | Workspace cá nhân. Có thể chia sẻ item khi license/quyền cho phép, nhưng không phù hợp cho cộng tác và production governance. |
 | **Workspaces (Team Workspace)** | Workspace tập thể, có thể thêm members với các roles khác nhau. |
 
-> ⚠️ **Lưu ý**: Content trong **My Workspace** không thể publish như App và không phù hợp cho môi trường doanh nghiệp. Luôn dùng **Team Workspace** cho production content.
+> ⚠️ **Lưu ý**: My Workspace phù hợp cho thử nghiệm cá nhân. Với phát triển nhóm, ownership bền vững, app, deployment và production governance, dùng **team workspace**.
 
 ### Cách tạo Workspace:
 
@@ -62,10 +68,10 @@ Power BI Service → Workspaces (left nav) →
 
 | Mode | Yêu cầu | Tính năng |
 |------|---------|-----------|
-| **Pro** | Power BI Pro license cho tất cả members | Standard workspace, share với Pro users |
-| **Premium per user (PPU)** | PPU license | Advanced features (paginated reports, incremental refresh, deployment pipelines) |
-| **Premium per capacity** | P SKU hoặc EM SKU | Ai cũng xem được (free viewer), large models |
-| **Fabric** | Fabric F SKU | Full Fabric features (Lakehouse, Warehouse, etc.) |
+| **Pro / shared** | Authors và consumers thường cần Pro | Standard collaboration; semantic model mặc định tối đa 1 GB |
+| **Premium per user (PPU)** | Mỗi người dùng nội dung trong PPU workspace cần PPU | Premium features theo user; không phải organizational capacity cho Copilot |
+| **Power BI Premium P capacity** | Capacity + license author phù hợp | Free viewers có thể consume content theo điều kiện capacity/permission |
+| **Fabric F capacity** | F SKU + license author phù hợp | Full Fabric; chỉ **F64+** cho phép free viewers consume Power BI apps/shared content trong user-owns-data scenarios |
 
 ### Workspace Settings quan trọng:
 
@@ -361,7 +367,7 @@ Power BI Service → Report/Dashboard →
 
 ### Data Alerts (Cảnh báo dữ liệu):
 
-**Data Alerts** chỉ có thể thiết lập trên **Dashboard tiles** (card tiles với số đo), không phải reports.
+**Data Alerts** được thiết lập trên **dashboard tiles** được pin từ report visual hoặc Q&A; chỉ hỗ trợ **gauge, KPI và card**, không đặt trực tiếp trên report page.
 
 ```
 Dashboard → Card tile → "..." →
@@ -374,13 +380,14 @@ Dashboard → Card tile → "..." →
 ```
 
 **Cách hoạt động:**
-- Power BI Service kiểm tra sau mỗi lần dataset refresh
-- Nếu điều kiện đúng → Gửi email alert + notification trong Power BI
+- Power BI kiểm tra threshold khi dữ liệu của tile được cập nhật
+- Nếu điều kiện đúng → gửi email alert và notification
 
 > ⚠️ **Lưu ý quan trọng:**
-> - Data Alerts chỉ hoạt động với **Import mode** datasets (không phải DirectQuery)
-> - Chỉ người tạo tile mới có thể set alert (không phải admin)
-> - Alert chỉ trigger **sau data refresh**, không phải real-time
+> - Alert chỉ có trên gauge/KPI/card dashboard tile
+> - Visual từ streaming semantic model được pin từ report cũng có thể hỗ trợ alert
+> - Mỗi người tự tạo và chỉ nhìn thấy alert của mình
+> - Không dùng subscription khi yêu cầu là “chỉ thông báo khi vượt ngưỡng”; subscription chạy theo lịch
 
 ---
 
@@ -493,6 +500,36 @@ Power BI Service → Settings → Manage gateways →
 
 ---
 
+## 1.8A Lineage View — Đọc luồng phụ thuộc
+
+**Lineage view** hiển thị quan hệ upstream/downstream giữa data source, dataflow, semantic model, report, dashboard và các dependency bên ngoài workspace.
+
+### Dùng khi
+
+- Đánh giá impact trước khi đổi hoặc xóa semantic model/dataflow
+- Tìm nguồn gây report không cập nhật
+- Xác định report nào dùng shared semantic model
+- Theo dõi dependency qua workspace
+
+```
+Power BI/Fabric workspace → Lineage view
+```
+
+> Lineage view giúp phân tích dependency, nhưng không thay thế RLS, permissions hoặc sensitivity labels.
+
+---
+
+## 1.8B Power BI Embedded — Phân biệt scenario
+
+| Scenario | Còn gọi là | Ai xác thực | License end user |
+|---|---|---|---|
+| **Embed for your organization** | User owns data | Người xem đăng nhập bằng Microsoft Entra ID | Cần Pro/PPU, trừ content trên P hoặc F64+ đáp ứng điều kiện free viewer |
+| **Embed for your customers** | App owns data | Ứng dụng/service principal tạo embed token | End users không cần Power BI license; cần capacity phù hợp |
+
+> **Bẫy thi:** Secure embed/SharePoint/Teams không biến report thành public và không bỏ yêu cầu Power BI permission. `Publish to web` là public và không được dùng cho dữ liệu nhạy cảm.
+
+---
+
 ## 1.9 Scheduled Refresh cho Semantic Model
 
 ### 🔑 Kiến thức cốt lõi
@@ -536,7 +573,7 @@ Settings → Scheduled refresh →
     These contacts: [Email list]
 ```
 
-### Incremental Refresh (Premium/PPU):
+### Incremental Refresh (Pro, PPU, Premium và Embedded):
 
 Thay vì refresh toàn bộ dataset → chỉ refresh data mới:
 
@@ -549,9 +586,11 @@ Model view → Table → Incremental refresh →
 ```
 
 **Lợi ích:**
-- Nhanh hơn (ít data refresh hơn)
+- Nhanh hơn vì chỉ xử lý partition cần thiết
 - Ít tốn nguồn lực gateway và database
-- Dataset có thể lớn hơn (vì historical data không cần refresh)
+- Quản lý lịch sử lớn hiệu quả hơn
+
+> **Điều kiện thi quan trọng:** `RangeStart` và `RangeEnd` phải là Date/Time; filter nên được query fold. Tùy chọn “Get the latest data in real time with DirectQuery” có yêu cầu capacity cao hơn và không được hỗ trợ cho Power BI Pro.
 
 ---
 
@@ -822,10 +861,10 @@ Power BI Service → Workspace → Dataset → Security →
 
 ### Các đối tượng có thể gán vào RLS Role:
 
-- ✅ Individual users (email)
-- ✅ Azure AD Security Groups
-- ✅ Microsoft 365 Groups
-- ✅ Distribution Lists
+- ✅ Individual users
+- ✅ Microsoft Entra security groups
+- ✅ Distribution groups và mail-enabled groups
+- ❌ Microsoft 365 groups không được hỗ trợ làm RLS role membership
 
 ### Workspace Admins và RLS:
 
@@ -836,8 +875,8 @@ Power BI Service → Workspace → Dataset → Security →
 ### OLS — Object-Level Security (nâng cao):
 
 Ngoài RLS, còn có **OLS (Object-Level Security)** để ẩn toàn bộ bảng hoặc cột:
-- Chỉ cấu hình được qua **Tabular Editor** (external tool)
-- OLS ẩn tables/columns khỏi schema — user không biết chúng tồn tại
+- Cấu hình bằng công cụ/modeling interface nâng cao như Tabular Editor, XMLA/TMSL/TOM
+- OLS ẩn table/column metadata; Hidden field trong report view **không phải security**
 
 ---
 
@@ -1207,30 +1246,31 @@ What additional step is REQUIRED for RLS to take effect for specific users?
 > RegionFilter → Add people or groups → [Email/Group] → Save
 > ```
 >
-> Nếu không gán ai vào role, RLS **không có tác dụng** — tất cả users thấy tất cả data (trừ workspace admins/members đã bypass RLS).
+> User chịu RLS nhưng không thuộc role nào thường thấy **no data/empty result**, không phải toàn bộ dữ liệu. Admin/Member/Contributor vẫn không bị RLS vì có edit permission.
 
 ---
 
 ### Question 12
 
-A user has Viewer access to a workspace and is assigned to an RLS role that filters data to "North" region. The user tries to open a report and sees data from ALL regions.
+A user has Viewer access to a workspace and is assigned to a dynamic RLS role. The user opens a report and sees **no data**, although they should see the North region.
 
 What is the MOST likely cause?
 
-**A.** The RLS role has a syntax error  
-**B.** The user's email does not match the filter condition in the RLS DAX  
-**C.** Viewers cannot see reports  
-**D.** The workspace is in Premium capacity which disables RLS  
+**A.** Premium capacity disables RLS  
+**B.** The user-mapping table doesn't contain the exact identifier returned by `USERPRINCIPALNAME()`  
+**C.** Viewer role bypasses RLS  
+**D.** RLS only works with Import mode  
 
 **✅ Correct Answer: B**
 
-> **Giải thích**: Nếu user có Viewer role (RLS áp dụng) nhưng thấy tất cả data → khả năng cao là **DAX filter không match** với user's identity.
+> **Giải thích**: Dynamic RLS cần mapping table khớp với giá trị sign-in identifier mà Power BI trả về.
 >
-> Ví dụ, nếu RLS dùng `USERPRINCIPALNAME()` và bảng có cột email dạng "john@company.com" nhưng user đăng nhập với "john@COMPANY.COM" (case sensitive) → có thể không match.
+> Kiểm tra:
+> - `USERPRINCIPALNAME()` trả về UPN, không nhất thiết là thuộc tính email alias
+> - Guest B2B có thể trả về email-like identifier hoặc định dạng `#EXT#`
+> - Mapping table, khoảng trắng/ký tự ẩn và relationships
 >
-> Hoặc nếu dùng static filter `[Region] = "North"` nhưng user không được gán đúng role.
->
-> **Debug RLS**: Dùng "View as role" trong Power BI Service để test exact experience của user.
+> DAX string comparison mặc định **không phân biệt hoa/thường**, vì vậy khác biệt `john@company.com` và `john@COMPANY.COM` không nên là chẩn đoán đầu tiên. Với guest/external user, hãy kiểm tra bằng tài khoản thực tế vì Test as role không mô phỏng đầy đủ authentication context.
 
 ---
 
@@ -1540,17 +1580,17 @@ Ai cần xem content?
 |-|------------|---------------------|
 | **Trigger** | Khi điều kiện đúng (threshold) | Theo lịch (daily/weekly) |
 | **Áp dụng cho** | Dashboard Card tiles | Dashboard + Reports |
-| **Mode** | Chỉ Import | Import + DirectQuery |
+| **Cập nhật dữ liệu** | Khi dashboard tile được cập nhật; không học thuộc “Import only” | Theo lịch; áp dụng theo loại content và quyền |
 | **Gửi** | Email + Notification | Email (snapshot) |
 
 ## 🔵 Sensitivity Labels
 
 | Label Behavior | Mô tả |
 |---------------|-------|
-| Inheritance | Dataset label → Reports/exports kế thừa |
-| Direction | Label chỉ tăng, không tự giảm |
-| Protection | Mã hóa file export (Confidential+) |
-| Requires | M365 E3/E5 hoặc AIP + tenant settings |
+| Inheritance | Semantic model/report có thể truyền label xuống content downstream và file export được hỗ trợ |
+| Direction | Downstream inheritance không tự thay label bằng label kém hạn chế hơn |
+| Protection | Tùy label policy; Excel/PDF/PPTX được hỗ trợ, CSV không mang sensitivity label |
+| Requires | Microsoft Purview Information Protection licensing và tenant settings phù hợp |
 
 ## 🔵 App vs Workspace
 
@@ -1579,5 +1619,5 @@ Row-Level Security (filter dữ liệu trong dataset)
 
 *📌 Tài liệu được tổng hợp cho kỳ thi PL-300 — Microsoft Power BI Data Analyst Associate*  
 *📌 Phần 4: Manage and Secure Power BI (15–20%)*  
-*📌 Nội dung cập nhật theo Microsoft Learn 2024-2025*  
+*📌 Hiệu chỉnh theo PL-300 skills measured 20/04/2026 và Microsoft Learn đến 03/08/2026*  
 *📌 Tạo bởi Antigravity AI Study Guide System*
