@@ -1,13 +1,16 @@
-# 🚀 PL-300 EXAM MASTERY — Tài Liệu Bổ Sung Chuyên Sâu
+# PL-300 Domain 0 - Lab, case study và mock exam xuyên domain
 
-> **Phiên bản đã hiệu chỉnh:** 03/08/2026  
-> **Phạm vi:** Dùng cùng bộ tài liệu `00–04 ... Updated 2026`  
+> **Phiên bản đã hiệu chỉnh:** 09/08/2026  
+> **Phạm vi:** Dùng sau các file `PL-300_Domain1` đến `PL-300_Domain4`  
 > **Căn cứ:** Microsoft PL-300 Skills Measured có hiệu lực từ **20/04/2026**  
 > **Mục đích:** Củng cố kiến thức nâng cao, luyện scenario, thực hành hands-on và thi thử — **không cam kết một tỷ lệ điểm cụ thể**
 
 > [!IMPORTANT]
 > PL-300 sử dụng **scaled score**; điểm đậu chính thức là **700/1000**, không đồng nghĩa phải đúng 70% số câu.  
 > Tính năng, giao diện và licensing Power BI có thể tiếp tục thay đổi. Hãy dùng các liên kết Microsoft Learn ở cuối tài liệu để kiểm tra sát ngày thi.
+
+> [!NOTE]
+> Deployment pipelines, Git integration/PBIP và một số chi tiết Dataflows Gen2 là kiến thức mở rộng giúp hiểu scenario thực tế, nhưng **không phải bullet riêng** trong blueprint PL-300 hiện hành. Học bốn domain/objective chính và các skill trọng tâm trước; chỉ học phần mở rộng khi đã đạt readiness gate.
 
 ---
 
@@ -43,11 +46,11 @@ Không nên ước lượng rằng đề chắc chắn có một số câu Copil
 
 ### Yêu cầu cốt lõi
 
-- Tổ chức có **paid Fabric capacity F2 trở lên** hoặc **Power BI Premium capacity P1 trở lên**.
+- Tổ chức có **paid Fabric capacity F2 trở lên**, **Power BI Premium capacity P1 trở lên**, hoặc dùng **Fabric Copilot capacity** cho trải nghiệm hỗ trợ.
 - Trial capacity và free SKU không đáp ứng yêu cầu.
-- Tenant setting cho Copilot/Azure OpenAI phải được bật.
+- Copilot/Azure OpenAI phải được bật theo **effective tenant/capacity settings** của scenario; standalone Copilot còn có tenant-level requirement riêng.
 - Capacity phải ở region được hỗ trợ.
-- Với Power BI Desktop, người dùng cần đăng nhập và có quyền **Admin, Member hoặc Contributor** trên ít nhất một workspace gắn với capacity hỗ trợ Copilot.
+- Với Power BI Desktop, nếu không có Fabric Copilot capacity, người dùng cần đăng nhập và có quyền **Admin, Member hoặc Contributor** trên ít nhất một workspace gắn với paid F2+/P1+ capacity đã bật Copilot.
 - Pro hoặc PPU **đơn lẻ** không thay thế yêu cầu capacity tổ chức cho Copilot.
 
 > [!NOTE]
@@ -760,6 +763,7 @@ Bắt buộc có:
 - Không tra tài liệu trong lượt đầu; lượt hai có thể luyện kỹ năng tìm Microsoft Learn.
 
 > Mock exam này là tài liệu luyện tập, không phải câu hỏi chính thức của Microsoft.
+> Phân bố chữ cái đáp án không được hiệu chỉnh như psychometric exam; tuyệt đối không đoán theo pattern A/B/C/D. Hãy tự xáo trộn option nếu làm lại lần hai.
 
 ---
 
@@ -1749,7 +1753,7 @@ Subscriptions gửi email theo lịch với snapshot và link; tùy loại conte
 - RLS roles và group membership.
 - Data alert vs subscription.
 - Copilot requirements.
-- Các errata trong bộ tài liệu Updated 2026.
+- Các ghi chú sửa sai và cập nhật trong bộ file `PL-300_Domain*`.
 
 ### Không nên làm
 
@@ -1808,7 +1812,7 @@ Các liên kết nên kiểm tra trước ngày thi:
   https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300
 
 - Certification page và Practice Assessment:  
-  https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/
+  https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/
 
 - Exam duration and experience:  
   https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience
@@ -1878,7 +1882,7 @@ Các liên kết nên kiểm tra trước ngày thi:
 
 # LỜI KẾT
 
-Bộ 00–05 Updated 2026 có thể dùng làm **hệ thống học tập chính** cho PL-300 khi kết hợp với:
+Bộ file `PL-300_Domain*` có thể dùng làm **hệ thống học tập chính** cho PL-300 khi kết hợp với:
 
 1. thực hành Power BI Desktop và Service;
 2. Microsoft Practice Assessment;

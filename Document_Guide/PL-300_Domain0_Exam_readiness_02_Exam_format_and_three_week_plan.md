@@ -1,13 +1,8 @@
-# 🎯 PL-300 EXAM READINESS — Đánh Giá & Lộ Trình Học Tập
+# PL-300 Domain 0 - Exam format và lộ trình học ba tuần
 
-> **Bản hiệu chỉnh:** 03/08/2026  
+> **Bản hiệu chỉnh:** 09/08/2026  
 > **Căn cứ:** Microsoft Learn — PL-300 skills measured có hiệu lực từ 20/04/2026  
-> **Nguyên tắc cập nhật:** Giữ nguyên cấu trúc và phong cách tài liệu gốc; sửa nội dung lỗi thời, hiệu chỉnh câu hỏi sai và bổ sung ghi chú thi cần thiết.
-
-> **Đánh giá ban đầu**: Antigravity AI — Expert BI Consultant Perspective  
-> **Ngày đánh giá ban đầu**: 31/07/2026  
-> **Ngày hiệu chỉnh**: 03/08/2026  
-> **Tài liệu được review**: 4 study guides PL-300 đi kèm trong bộ tài liệu này
+> **Dùng cùng:** [Mục lục và ma trận bao phủ](./PL-300_Domain0_Exam_readiness_00_README_and_coverage_matrix.md) và [readiness gate/kế hoạch học](./PL-300_Domain0_Exam_readiness_01_Readiness_gate_and_study_plan.md).
 
 ---
 
@@ -15,12 +10,12 @@
 
 ## 📊 Điểm bao phủ theo Exam Domain
 
-| Domain | Trọng số thi | Mức bao phủ | Đánh giá |
-|--------|-------------|-------------|----------|
-| **Prepare the Data** | 25–30% | ⭐⭐⭐⭐⭐ 95% | Rất tốt — đầy đủ, có ví dụ M code thực tế |
-| **Model the Data** | 25–30% | ⭐⭐⭐⭐⭐ 95% | Xuất sắc — DAX core, Time Intelligence, Calculation Groups đều có |
-| **Visualize & Analyze** | 25–30% | ⭐⭐⭐⭐☆ 90% | Tốt — bao phủ rộng, một số chi tiết nhỏ cần bổ sung |
-| **Manage & Secure** | 15–20% | ⭐⭐⭐⭐⭐ 93% | Rất tốt — RLS, Gateway, Workspace roles rõ ràng |
+| Domain | Trọng số thi | Objective công khai đã map | Đánh giá |
+|--------|-------------|----------------------------|----------|
+| **Prepare the Data** | 25–30% | 17/17 bullet | Đủ blueprint; có M code và bài thực hành |
+| **Model the Data** | 25–30% | 16/16 bullet | Đủ blueprint; có DAX, calculation groups và performance |
+| **Visualize & Analyze** | 25–30% | 30/30 bullet | Đủ blueprint; gồm visual calculations và Copilot |
+| **Manage & Secure** | 15–20% | 15/15 bullet | Đủ blueprint; gồm workspace, refresh, permissions và RLS |
 
 ### Kết luận chung
 
@@ -29,7 +24,7 @@
 
 **Điểm mạnh nổi bật:**
 - ✅ **Cấu trúc bám sát toàn bộ nhóm objective** trong PL-300 skills measured có hiệu lực từ 20/04/2026
-- ✅ **80 câu hỏi mô phỏng** (tiếng Anh) sát format thi thật, có giải thích chi tiết tiếng Việt
+- ✅ **Câu hỏi theo từng domain và mock exam 60 câu** có giải thích tiếng Việt; dùng để luyện reasoning, không xem là bản sao đề thật
 - ✅ **Cheat sheets** tổng hợp cuối mỗi phần — rất hữu ích để ôn nhanh trước thi
 - ✅ **Ví dụ DAX code thực tế** — không chỉ lý thuyết mà có code hoàn chỉnh
 - ✅ **Phân tích các lựa chọn sai** trong mỗi câu hỏi — giúp hiểu sâu thay vì chỉ nhớ đáp án
@@ -39,7 +34,7 @@
 
 # 2. PHÂN TÍCH CHI TIẾT TỪNG FILE
 
-## 📘 File 01: Prepare the Data (1,329 dòng)
+## Domain 1: Prepare the Data
 
 ### Điểm mạnh:
 - ✅ Bảng so sánh Import / DirectQuery / DirectLake rất rõ ràng — đây là câu hỏi thi kinh điển
@@ -57,7 +52,7 @@
 
 ---
 
-## 📘 File 02: Model the Data (1,892 dòng)
+## Domain 2: Model the Data
 
 ### Điểm mạnh:
 - ✅ Role-Playing Dimensions — giải thích cực kỳ chi tiết với 2 giải pháp
@@ -76,7 +71,7 @@
 
 ---
 
-## 📘 File 03: Visualize and Analyze (2,016 dòng)
+## Domain 3: Visualize and Analyze
 
 ### Điểm mạnh:
 - ✅ Bảng chọn visual theo mục đích — cực kỳ hữu ích cho câu hỏi scenario
@@ -92,12 +87,12 @@
 ### Nội dung đã được hiệu chỉnh/bổ sung trong bản 2026:
 - Drill Down/Drill Up được phân biệt rõ với Drillthrough
 - Bổ sung lưu ý về combo chart và Azure Maps
-- Cập nhật yêu cầu Copilot: cần paid Fabric capacity F2+ hoặc Power BI Premium P1+; Pro/PPU đơn lẻ không đủ
+- Cập nhật yêu cầu Copilot: cần paid Fabric F2+, Power BI Premium P1+ hoặc Fabric Copilot capacity cho trải nghiệm hỗ trợ; Pro/PPU đơn lẻ không đủ
 - Cập nhật Visual Calculations và thông báo Q&A sẽ ngừng vào tháng 12/2026
 
 ---
 
-## 📘 File 04: Manage and Secure (1,584 dòng)
+## Domain 4: Manage and Secure
 
 ### Điểm mạnh:
 - ✅ Workspace Roles bảng so sánh đầy đủ 4 roles — kinh điển thi
@@ -124,44 +119,44 @@
 Đây là những chủ đề Microsoft hay đặt câu hỏi gài bẫy — bạn cần đặc biệt lưu ý:
 
 ### 1. Import vs DirectQuery vs DirectLake
-**Bẫy**: DirectLake chỉ dành cho **Microsoft Fabric** + OneLake. Nếu câu hỏi nói "SQL Server on-premises" → không thể dùng DirectLake.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 1.3](01_Prepare_the_Data.md)
+**Bẫy**: Direct Lake là storage mode trong Microsoft Fabric; SQL Server on-premises thông thường không phải Direct Lake source. Phân biệt Direct Lake on OneLake với Direct Lake on SQL và không học thuộc rằng mọi Direct Lake đều fallback giống nhau.
+> Xem: [Get or connect to data - Section 1.3](./PL-300_Domain1_Prepare_data_01_Get_or_connect_to_data.md)
 
 ### 2. Column Profiling "based on entire dataset"
 **Bẫy**: Mặc định Power Query chỉ profile 1,000 dòng đầu tiên. Nếu câu hỏi nói "2 million rows" → phải đổi sang "entire dataset" trước khi tin kết quả profiling.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 2.1](01_Prepare_the_Data.md)
+> Xem: [Profile and clean the data - Section 2.1](./PL-300_Domain1_Prepare_data_02_Profile_and_clean_the_data.md)
 
 ### 3. Reference vs Duplicate
-**Bẫy**: Reference **phụ thuộc** query gốc (thay đổi gốc → ảnh hưởng). Duplicate thì **độc lập**. Nhưng Reference **hiệu quả hơn** vì không chạy lại từ đầu.
-> 📍 Xem: [01_Prepare_the_Data.md — Section 3.7](01_Prepare_the_Data.md)
+**Bẫy**: Reference **phụ thuộc** query gốc; Duplicate tạo bản sao logic tại thời điểm sao chép. Không được mặc định Reference luôn cache hoặc chỉ chạy source một lần: các query được load có thể được evaluate độc lập. Chọn Reference để tái sử dụng logic/staging và kiểm tra folding/refresh thực tế.
+> Xem: [Transform and load the data - Section 3.7](./PL-300_Domain1_Prepare_data_03_Transform_and_load_the_data.md)
 
 ### 4. Hide ≠ Remove
 **Bẫy**: Hide cột chỉ ẩn khỏi user nhưng **vẫn tốn RAM**. Chỉ Remove trong Power Query mới tiết kiệm bộ nhớ thật. Nhưng không được Remove FK columns (cần cho relationships).
-> 📍 Xem: [02_Model_the_Data.md — Section 3.1](02_Model_the_Data.md)
+> Xem: [Optimize model performance - Section 3.1](./PL-300_Domain2_Model_data_03_Optimize_model_performance.md)
 
 ### 5. SAMEPERIODLASTYEAR vs PREVIOUSYEAR
 **Bẫy**: `SAMEPERIODLASTYEAR` trả về **cùng kỳ** (Jan-Jun 2024 → Jan-Jun 2023). `PREVIOUSYEAR` trả về **toàn bộ năm trước** (→ tất cả 2023). Dùng sai sẽ cho kết quả sai.
-> 📍 Xem: [02_Model_the_Data.md — Section 2.3](02_Model_the_Data.md)
+> Xem: [Model calculations with DAX - Section 2.3](./PL-300_Domain2_Model_data_02_Create_model_calculations_with_DAX.md)
 
 ### 6. FILTER() vs Direct Predicate trong CALCULATE
 **Bẫy**: `CALCULATE([M], FILTER(BigTable, ...))` là **table iteration** — rất chậm. Thay bằng `CALCULATE([M], BigTable[Col] > X)` nhanh hơn nhiều vì VertiPaq optimize được.
-> 📍 Xem: [02_Model_the_Data.md — Question 14](02_Model_the_Data.md)
+> Xem: [Domain 2 questions - Question 14](./PL-300_Domain2_Model_data_04_Practice_questions_and_cheat_sheet.md)
 
 ### 7. Workspace Admins/Members/Contributors BYPASS RLS
-**Bẫy**: Rất nhiều thí sinh nghĩ RLS áp dụng cho tất cả. Thực tế chỉ **Viewers** mới bị RLS giới hạn. Admin/Member/Contributor thấy tất cả data.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 2.5](04_Manage_and_Secure.md)
+**Bẫy**: Rất nhiều thí sinh nghĩ RLS áp dụng cho tất cả. Trong workspace, **Viewer** bị RLS giới hạn còn Admin/Member/Contributor có edit permission nên không bị giới hạn. RLS cũng áp dụng cho app/direct-share consumers không có edit permission; không được hiểu thành “chỉ người có workspace Viewer role mới chịu RLS”.
+> Xem: [Secure and govern - Section 2.5](./PL-300_Domain4_Manage_and_secure_Power_BI_02_Secure_and_govern_Power_BI_items.md)
 
 ### 8. App không tự cập nhật khi workspace thay đổi
 **Bẫy**: Update reports trong workspace → App users **vẫn thấy version cũ** cho đến khi bạn chủ động **"Update app"**.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 1.2](04_Manage_and_Secure.md)
+> Xem: [Workspaces and assets - Section 1.2](./PL-300_Domain4_Manage_and_secure_Power_BI_01_Create_and_manage_workspaces_and_assets.md)
 
 ### 9. Data Alerts đặt trên dashboard tiles, không đặt trực tiếp trên report
 **Bẫy**: Data Alerts chỉ cấu hình trên **gauge, KPI hoặc card tiles** được pin lên dashboard và chỉ được đánh giá khi dữ liệu của tile được cập nhật. Không nên học thuộc quy tắc “Import only”; visual từ streaming semantic model được pin từ report cũng có thể hỗ trợ alert.
-> 📍 Xem: [04_Manage_and_Secure.md — Section 1.6](04_Manage_and_Secure_Updated_2026.md)
+> Xem: [Workspaces and assets - Section 1.6](./PL-300_Domain4_Manage_and_secure_Power_BI_01_Create_and_manage_workspaces_and_assets.md)
 
 ### 10. Automatic Page Refresh không hỗ trợ Import
 **Bẫy**: APR hỗ trợ DirectQuery, Direct Lake và một số live/composite scenarios. Shared capacity chỉ hỗ trợ fixed interval với minimum 30 phút; change detection cần dedicated capacity/PPU và còn phụ thuộc capacity settings.
-> 📍 Xem: [03_Visualize_and_Analyze.md — Section 2.13](03_Visualize_and_Analyze_Updated_2026.md)
+> Xem: [Usability and storytelling - Section 2.13](./PL-300_Domain3_Visualize_and_analyze_data_02_Enhance_usability_and_storytelling.md)
 
 ---
 
@@ -246,7 +241,7 @@ Ngày 6 — Enhance + Patterns:
 □ Accessibility (Alt text, Tab order)
 □ AI Visuals (Key Influencers, Decomposition Tree)
 □ Forecasting, Anomaly Detection
-□ Automatic Page Refresh (DirectQuery only!)
+□ Automatic Page Refresh: Fixed interval vs Change detection; kiểm tra storage mode và capacity (Import không hỗ trợ)
 
 Sau khi đọc: Làm 22 câu hỏi → Ghi lại câu sai
 ```
@@ -386,7 +381,7 @@ Flashcard Topics (tạo flashcard hoặc đọc lại):
 
 Phương pháp:
 1. Mở tất cả 80 câu hỏi mô phỏng (4 files)
-2. Đặt timer: 100 phút (thi thật = ~100 phút cho 40-60 câu)
+2. Đặt timer theo thời lượng assessment hiện hành trên exam page (100 phút tại ngày 09/08/2026); số câu thực tế không cố định
 3. Làm KHÔNG xem đáp án
 4. Sau khi xong: Chấm điểm
 5. Xem lại TẤT CẢ câu sai — đọc lại phần lý thuyết liên quan
@@ -396,7 +391,7 @@ Nếu < 70%: Cần ôn lại thêm 2-3 ngày nữa
 
 Bổ sung Mock Exam:
 → Microsoft Learn Practice Assessment (MIỄN PHÍ):
-  https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/
+  https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/practice/assessment?assessment-type=practice&assessmentId=48&practice-assessment-type=certification
 → MeasureUp Official Practice Test (CÓ PHÍ nhưng rất sát thi thật)
 ```
 
@@ -425,8 +420,8 @@ Bổ sung Mock Exam:
 
 | Thông tin | Chi tiết |
 |---------|---------|
-| **Số câu hỏi** | 40-60 câu |
-| **Thời gian** | ~100 phút (có thể thay đổi) |
+| **Số câu hỏi** | Microsoft không cam kết một số lượng cố định; kiểm tra exam page trước ngày thi |
+| **Thời gian assessment** | 100 phút theo exam page tại ngày 09/08/2026; tổng appointment có thể dài hơn |
 | **Điểm đậu** | 700/1000 — đây là **scaled score**, không đồng nghĩa đúng 70% câu |
 | **Loại câu hỏi** | Multiple choice, Multi-select, Drag-and-drop, Case study |
 | **Ngôn ngữ** | Tiếng Anh (hoặc nhiều ngôn ngữ khác) |
@@ -460,12 +455,12 @@ Bổ sung Mock Exam:
 
 ## 🎯 Những "quy tắc vàng" khi làm thi PL-300
 
-1. **Star Schema > Snowflake Schema** — Power BI luôn prefer Star Schema
-2. **Measure > Calculated Column** — trừ khi cần filter/slicer/relationship key
-3. **Remove > Hide** — khi muốn giảm RAM thực sự
-4. **Reference > Duplicate** — khi cần performance tốt hơn
-5. **App > Direct Share** — khi phân phối cho nhiều người
-6. **Dynamic RLS > Static RLS** — khi số users/groups lớn
+1. **Ưu tiên star schema** khi nó đáp ứng requirement; đừng biến thành quy tắc tuyệt đối cho mọi nguồn/model
+2. **Measure** cho logic phụ thuộc filter context; **calculated column** khi cần giá trị theo row cho axis, slicer, sort, group hoặc relationship
+3. **Remove > Hide** khi mục tiêu là giảm kích thước; Hide chỉ cải thiện trải nghiệm field list
+4. **Reference** để tái sử dụng logic/staging; **Duplicate** khi cần bản sao độc lập. Không suy ra performance nếu chưa kiểm tra evaluation/folding
+5. **App** thường phù hợp phân phối gói nội dung ổn định; **Direct Share** phù hợp phạm vi nhỏ/ad hoc
+6. **Dynamic RLS** dễ scale theo mapping; **Static RLS** vẫn hợp lý cho số nhóm nhỏ, ổn định
 7. **DIVIDE() > phép chia "/"** — tránh divide by zero
 8. **VAR > tính lại nhiều lần** — tối ưu DAX performance
 9. **Power Query > DAX** cho data transformation (Query Folding!)
@@ -479,7 +474,7 @@ Bổ sung Mock Exam:
 
 | Tài nguyên | Link | Mô tả |
 |-----------|------|-------|
-| **Practice Assessment** | [Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/power-bi-data-analyst-associate/) | Câu hỏi thi thử miễn phí từ Microsoft |
+| **Practice Assessment** | [Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/practice/assessment?assessment-type=practice&assessmentId=48&practice-assessment-type=certification) | Câu hỏi thi thử miễn phí từ Microsoft |
 | **Learning Path** | [PL-300 Learning Path](https://learn.microsoft.com/en-us/training/courses/pl-300t00) | Khóa học chính thức |
 | **Exam Skills Outline** | [Skills Measured](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300) | Danh sách objective cập nhật |
 | **Sample .pbix** | [AdventureWorks DW](https://github.com/microsoft/powerbi-desktop-samples) | Dataset để thực hành |
@@ -529,7 +524,7 @@ Bổ sung Mock Exam:
 - [ ] Tôi phân biệt Drillthrough vs Drill Down
 - [ ] Tôi biết Automatic Page Refresh không hỗ trợ Import và hiểu giới hạn shared/dedicated capacity
 - [ ] Tôi biết Key Influencers vs Decomposition Tree; Q&A sẽ ngừng vào tháng 12/2026
-- [ ] Tôi biết Copilot cần paid Fabric F2+ hoặc Premium P1+; Pro/PPU đơn lẻ không đủ
+- [ ] Tôi biết Copilot cần paid Fabric F2+, Premium P1+ hoặc Fabric Copilot capacity cho trải nghiệm hỗ trợ; Pro/PPU đơn lẻ không đủ
 
 ### Manage and Secure
 - [ ] Tôi thuộc bảng 4 Workspace Roles
@@ -549,5 +544,4 @@ Bổ sung Mock Exam:
 ---
 
 *📌 Tài liệu đánh giá và lộ trình học tập cho kỳ thi PL-300*  
-*📌 Tạo bởi Antigravity AI Study Guide System*  
-*📌 Hiệu chỉnh theo Microsoft Learn: 03/08/2026*
+*Cập nhật theo PL-300 skills measured 20/04/2026 và Microsoft Learn đến 09/08/2026.*
